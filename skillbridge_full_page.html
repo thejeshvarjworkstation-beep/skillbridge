@@ -1,0 +1,548 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0B1F3A;--navy-mid:#152F52;--gold:#E8A020;--gold-light:#F5C469;
+  --cream:#F9F6F0;--text-muted:#6B7A8D;--border:rgba(11,31,58,0.12);--white:#ffffff;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);}
+nav{position:sticky;top:0;z-index:100;background:rgba(249,246,240,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{font-family:'Fraunces',serif;font-size:22px;color:var(--navy);letter-spacing:-0.5px;}
+.logo span{color:var(--gold);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:14px;color:var(--text-muted);text-decoration:none;font-weight:400;transition:color 0.2s;}
+.nav-links a:hover{color:var(--navy);}
+.nav-cta{background:var(--navy);color:var(--white);border:none;padding:10px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;}
+
+/* HERO */
+.hero{padding:90px 5% 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,160,32,0.12);border:1px solid rgba(232,160,32,0.3);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:500;color:#8B5E00;margin-bottom:24px;width:fit-content;}
+.badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(36px,4.5vw,56px);line-height:1.1;font-weight:600;letter-spacing:-1.5px;color:var(--navy);margin-bottom:20px;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p{font-size:16px;line-height:1.7;color:var(--text-muted);margin-bottom:36px;max-width:460px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--navy);color:var(--white);padding:14px 28px;border-radius:10px;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.btn-primary:hover{background:var(--navy-mid);transform:translateY(-1px);}
+.btn-secondary{background:transparent;color:var(--navy);padding:14px 28px;border-radius:10px;border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.btn-secondary:hover{border-color:var(--navy);}
+.hero-visual{background:var(--white);border-radius:20px;border:1px solid var(--border);padding:28px;box-shadow:0 4px 40px rgba(11,31,58,0.08);}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.card-title{font-size:13px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;}
+.live-badge{background:rgba(22,163,74,0.1);color:#166534;font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;border:1px solid rgba(22,163,74,0.2);}
+.path-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--cream);margin-bottom:10px;cursor:pointer;transition:all 0.2s;border:1px solid transparent;}
+.path-item:hover{border-color:var(--border);background:var(--white);}
+.path-item.active{background:var(--navy);border-color:var(--navy);}
+.path-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.path-icon.tech{background:rgba(59,130,246,0.1);}
+.path-icon.biz{background:rgba(232,160,32,0.12);}
+.path-icon.design{background:rgba(168,85,247,0.1);}
+.path-info{flex:1;}
+.path-name{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:2px;}
+.path-item.active .path-name{color:var(--white);}
+.path-sub{font-size:12px;color:var(--text-muted);}
+.path-item.active .path-sub{color:rgba(255,255,255,0.6);}
+.path-progress{font-size:13px;font-weight:600;color:var(--gold);}
+.path-item.active .path-progress{color:var(--gold-light);}
+.card-footer{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;}
+.stat{text-align:center;}
+.stat-num{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--navy);}
+.stat-label{font-size:11px;color:var(--text-muted);margin-top:2px;}
+
+/* TRUST BAR */
+.trust-bar{background:var(--navy);padding:18px 5%;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;}
+.trust-label{font-size:12px;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:1px;}
+.trust-name{font-size:15px;font-weight:500;color:rgba(255,255,255,0.8);}
+
+/* STATS */
+.stats-section{padding:80px 5%;max-width:1200px;margin:0 auto;}
+.section-tag{font-size:12px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:12px;}
+.section-title{font-family:'Fraunces',serif;font-size:clamp(28px,3.5vw,42px);line-height:1.2;letter-spacing:-1px;margin-bottom:16px;}
+.section-sub{font-size:16px;color:var(--text-muted);line-height:1.6;max-width:560px;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px;}
+.stat-card .big-num{font-family:'Fraunces',serif;font-size:48px;font-weight:600;color:var(--navy);line-height:1;margin-bottom:8px;}
+.stat-card .big-num span{color:var(--gold);}
+.stat-card .desc{font-size:15px;color:var(--text-muted);line-height:1.5;}
+
+/* HOW IT WORKS */
+.how-section{background:var(--navy);padding:80px 5%;margin:0;}
+.how-inner{max-width:1200px;margin:0 auto;}
+.how-section .section-title{color:var(--white);}
+.how-section .section-tag{color:var(--gold);}
+.how-section .section-sub{color:rgba(255,255,255,0.55);}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:52px;}
+.step{padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);position:relative;}
+.step-num{font-family:'Fraunces',serif;font-size:48px;font-weight:600;color:rgba(255,255,255,0.08);position:absolute;top:16px;right:20px;}
+.step-icon{font-size:28px;margin-bottom:16px;}
+.step h3{font-size:16px;font-weight:500;color:var(--white);margin-bottom:8px;}
+.step p{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.6;}
+
+/* WHY US */
+.why-section{padding:80px 5%;max-width:1200px;margin:0 auto;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:48px;}
+.why-list{display:flex;flex-direction:column;gap:20px;}
+.why-item{display:flex;gap:16px;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--white);transition:all 0.2s;cursor:default;}
+.why-item:hover{border-color:rgba(232,160,32,0.4);box-shadow:0 2px 20px rgba(232,160,32,0.08);}
+.why-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+.why-item h4{font-size:15px;font-weight:500;color:var(--navy);margin-bottom:4px;}
+.why-item p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.why-visual{background:var(--navy);border-radius:20px;padding:32px;position:relative;overflow:hidden;}
+.why-visual::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(232,160,32,0.08);}
+.why-visual h3{font-family:'Fraunces',serif;font-size:22px;color:var(--white);margin-bottom:6px;font-style:italic;}
+.why-visual p{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:28px;}
+.skill-tag{display:inline-block;padding:8px 14px;border-radius:100px;font-size:13px;font-weight:500;margin:4px;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.75);}
+.skill-tag.hl{background:rgba(232,160,32,0.15);border-color:rgba(232,160,32,0.3);color:var(--gold-light);}
+.verified-bar{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:10px;}
+.verified-icon{width:32px;height:32px;border-radius:50%;background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.3);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.verified-text{font-size:13px;color:rgba(255,255,255,0.6);}
+.verified-text strong{color:var(--gold-light);font-weight:500;}
+
+/* ── ASSESSMENT SECTION ── */
+.assess-section{background:var(--cream);padding:80px 5%;border-top:1px solid var(--border);}
+.assess-inner{max-width:1200px;margin:0 auto;}
+.assess-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;margin-top:48px;}
+.assess-left{}
+.assess-left .section-tag{margin-bottom:12px;}
+.assess-left .section-title{margin-bottom:16px;}
+.assess-left .section-sub{margin-bottom:32px;}
+.cred-cards{display:flex;flex-direction:column;gap:14px;}
+.cred-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;}
+.cred-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cred-avatar.ind{background:rgba(232,160,32,0.12);}
+.cred-avatar.edu{background:rgba(59,130,246,0.1);}
+.cred-name{font-size:14px;font-weight:500;color:var(--navy);}
+.cred-role{font-size:12px;color:var(--text-muted);}
+.cred-badge{margin-left:auto;background:rgba(22,163,74,0.1);color:#166534;font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;border:1px solid rgba(22,163,74,0.2);white-space:nowrap;}
+
+/* CHAT BOX */
+.chat-box{background:var(--white);border-radius:20px;border:1px solid var(--border);overflow:hidden;box-shadow:0 4px 40px rgba(11,31,58,0.08);}
+.chat-top{background:var(--navy);padding:18px 22px;display:flex;align-items:center;gap:12px;}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:rgba(232,160,32,0.2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.chat-info{}
+.chat-name{font-size:14px;font-weight:500;color:var(--white);}
+.chat-status{font-size:12px;color:rgba(255,255,255,0.5);}
+.chat-messages{padding:20px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.msg{display:flex;gap:10px;align-items:flex-end;}
+.msg.user{flex-direction:row-reverse;}
+.msg-bubble{max-width:80%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.5;}
+.msg.bot .msg-bubble{background:var(--cream);color:var(--navy);border-bottom-left-radius:4px;}
+.msg.user .msg-bubble{background:var(--navy);color:var(--white);border-bottom-right-radius:4px;}
+.msg-avatar{width:28px;height:28px;border-radius:50%;background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.3);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.msg-avatar.user-av{background:var(--cream);border:1px solid var(--border);}
+.typing{display:flex;align-items:center;gap:5px;padding:14px 16px;}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--text-muted);animation:blink 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:0.2s;}
+.typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes blink{0%,80%,100%{opacity:0.2;}40%{opacity:1;}}
+.chat-options{padding:12px 20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;}
+.opt-btn{background:var(--cream);border:1px solid var(--border);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:500;color:var(--navy);cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.opt-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.chat-input-row{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;}
+.chat-input{flex:1;background:var(--cream);border:1px solid var(--border);border-radius:100px;padding:10px 18px;font-size:14px;color:var(--navy);font-family:'DM Sans',sans-serif;outline:none;}
+.chat-input::placeholder{color:var(--text-muted);}
+.chat-send{background:var(--navy);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background 0.2s;}
+.chat-send:hover{background:var(--navy-mid);}
+.chat-send svg{width:16px;height:16px;fill:var(--white);}
+
+/* RESULT CARD */
+.result-card{background:var(--navy);border-radius:16px;margin:16px 20px;padding:20px;display:none;}
+.result-card.show{display:block;}
+.result-title{font-family:'Fraunces',serif;font-size:20px;color:var(--white);margin-bottom:4px;font-style:italic;}
+.result-sub{font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:16px;}
+.result-skills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.rs{background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.3);color:var(--gold-light);font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;}
+.result-cta{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;width:100%;}
+
+/* CTA */
+.cta-section{padding:80px 5%;text-align:center;background:var(--cream);border-top:1px solid var(--border);}
+.cta-section h2{font-family:'Fraunces',serif;font-size:clamp(32px,4vw,50px);letter-spacing:-1px;line-height:1.15;margin-bottom:16px;}
+.cta-section h2 em{font-style:italic;color:var(--gold);}
+.cta-section p{font-size:16px;color:var(--text-muted);margin-bottom:36px;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+footer{background:var(--navy);padding:28px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+footer .logo{font-size:18px;color:var(--white);}
+footer .logo span{color:var(--gold);}
+footer p{font-size:13px;color:rgba(255,255,255,0.35);}
+</style>
+
+<nav>
+  <div class="logo">Skill<span>Bridge</span></div>
+  <ul class="nav-links">
+    <li><a href="#">How it Works</a></li>
+    <li><a href="#">Career Paths</a></li>
+    <li><a href="#">Find My Path</a></li>
+  </ul>
+  <button class="nav-cta">Get Started Free</button>
+</nav>
+
+<!-- HERO -->
+<section style="background:var(--cream);">
+  <div class="hero">
+    <div>
+      <div class="badge"><div class="badge-dot"></div> Built for Indian students</div>
+      <h1>Your degree opened<br>the door. <em>We get<br>you the job.</em></h1>
+      <p>SkillBridge maps the exact skills Indian employers actually hire for — curated and verified by industry professionals, not algorithms.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Explore Career Paths</button>
+        <button class="btn-secondary" onclick="document.getElementById('assess').scrollIntoView({behavior:'smooth'})">Find My Path</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-header"><span class="card-title">My Learning Path</span><span class="live-badge">● Updated daily</span></div>
+      <div class="path-item active">
+        <div class="path-icon tech">💻</div>
+        <div class="path-info"><div class="path-name">Software Development</div><div class="path-sub">8 skills · Verified by TCS, Infosys</div></div>
+        <div class="path-progress">68%</div>
+      </div>
+      <div class="path-item">
+        <div class="path-icon biz">📊</div>
+        <div class="path-info"><div class="path-name">Product Management</div><div class="path-sub">6 skills · Verified by Flipkart, Razorpay</div></div>
+        <div class="path-progress">34%</div>
+      </div>
+      <div class="path-item">
+        <div class="path-icon design">🎨</div>
+        <div class="path-info"><div class="path-name">UI/UX Design</div><div class="path-sub">5 skills · Verified by Meesho, Swiggy</div></div>
+        <div class="path-progress">12%</div>
+      </div>
+      <div class="card-footer">
+        <div class="stat"><div class="stat-num">2,400+</div><div class="stat-label">Students enrolled</div></div>
+        <div class="stat"><div class="stat-num">94%</div><div class="stat-label">Placement rate</div></div>
+        <div class="stat"><div class="stat-num">60+</div><div class="stat-label">Partner companies</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <span class="trust-label">Verified by professionals from</span>
+  <span class="trust-name">TCS</span><span class="trust-name">Infosys</span>
+  <span class="trust-name">Razorpay</span><span class="trust-name">Flipkart</span>
+  <span class="trust-name">Swiggy</span><span class="trust-name">Meesho</span>
+</div>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="section-tag">The Problem We're Solving</div>
+  <h2 class="section-title">India's education-to-employment gap is real — and massive</h2>
+  <p class="section-sub">Millions of graduates leave college every year with degrees but without the skills employers actually need. The resources exist. The guidance doesn't.</p>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="big-num">51<span>%</span></div><div class="desc">of Indian graduates are considered unemployable by employers due to skill gaps</div></div>
+    <div class="stat-card"><div class="big-num">1.5<span>Cr</span></div><div class="desc">students graduate every year in India with no structured roadmap to employability</div></div>
+    <div class="stat-card"><div class="big-num">∞</div><div class="desc">resources exist online — but zero curation means students waste years on the wrong things</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="how-inner">
+    <div class="section-tag">How SkillBridge Works</div>
+    <h2 class="section-title">From confusion to career-ready — in four steps</h2>
+    <p class="section-sub">A structured, personalised roadmap built for your goals — not a generic list of courses.</p>
+    <div class="steps-grid">
+      <div class="step"><div class="step-num">01</div><div class="step-icon">🎯</div><h3>Choose your career path</h3><p>Pick from paths like tech, finance, design, or marketing — curated for the Indian job market.</p></div>
+      <div class="step"><div class="step-num">02</div><div class="step-icon">🗺️</div><h3>Get your skill roadmap</h3><p>See exactly which skills you need, in what order, with free and paid resources mapped out.</p></div>
+      <div class="step"><div class="step-num">03</div><div class="step-icon">🏅</div><h3>Earn industry-verified badges</h3><p>Complete milestones and earn credentials signed off by real professionals at top Indian firms.</p></div>
+      <div class="step"><div class="step-num">04</div><div class="step-icon">🚀</div><h3>Get matched to jobs</h3><p>Your profile gets surfaced to hiring partners actively looking for SkillBridge-certified talent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="section-tag">Why SkillBridge</div>
+  <h2 class="section-title">The best of human guidance<br>and smart structure</h2>
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item"><div class="why-icon">🤝</div><div><h4>Industry-verified, not AI-generated</h4><p>Every skill roadmap is built with and approved by professionals actually doing the hiring. No hallucinations, no generic advice.</p></div></div>
+      <div class="why-item"><div class="why-icon">🗺️</div><div><h4>Structured, not scattered</h4><p>Unlike YouTube or random blogs, SkillBridge gives you a sequenced, clear path — so you always know what to learn next.</p></div></div>
+      <div class="why-item"><div class="why-icon">🇮🇳</div><div><h4>Built for the Indian context</h4><p>Designed for Indian students, Indian employers, and the realities of Tier 1, 2, and 3 college graduates.</p></div></div>
+      <div class="why-item"><div class="why-icon">🎓</div><div><h4>Starts in Class 11</h4><p>Don't wait for college. Get a head start with career exploration paths designed specifically for 11th and 12th graders.</p></div></div>
+    </div>
+    <div class="why-visual">
+      <h3>"Skills that actually get you hired"</h3>
+      <p>Verified by professionals at India's top companies</p>
+      <div>
+        <span class="skill-tag hl">SQL</span><span class="skill-tag hl">Python basics</span><span class="skill-tag">Excel</span>
+        <span class="skill-tag hl">Communication</span><span class="skill-tag">Git</span><span class="skill-tag">Problem solving</span>
+        <span class="skill-tag hl">Data analysis</span><span class="skill-tag">Canva</span><span class="skill-tag hl">Portfolio building</span>
+      </div>
+      <div class="verified-bar">
+        <div class="verified-icon">✓</div>
+        <div class="verified-text">Verified by <strong>60+ industry professionals</strong> across tech, finance, and design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT SECTION -->
+<section class="assess-section" id="assess">
+  <div class="assess-inner">
+    <div class="section-tag">Find Your Path</div>
+    <h2 class="section-title">Not sure where to start?<br>Let's figure it out together.</h2>
+    <div class="assess-grid">
+      <div class="assess-left">
+        <p class="section-sub" style="margin-bottom:32px;">Answer a few questions and get a personalised career path recommendation — built on frameworks validated by industry professionals and university educators across India.</p>
+        <div class="cred-cards">
+          <div class="cred-card">
+            <div class="cred-avatar ind">👔</div>
+            <div><div class="cred-name">Rohan Mehta</div><div class="cred-role">Senior Engineer, Razorpay · IIT Bombay '17</div></div>
+            <span class="cred-badge">Industry Expert</span>
+          </div>
+          <div class="cred-card">
+            <div class="cred-avatar edu">🎓</div>
+            <div><div class="cred-name">Dr. Priya Nair</div><div class="cred-role">Assoc. Professor, BITS Pilani · Career Counsellor</div></div>
+            <span class="cred-badge">Educator</span>
+          </div>
+          <div class="cred-card">
+            <div class="cred-avatar ind">💼</div>
+            <div><div class="cred-name">Sneha Agarwal</div><div class="cred-role">Product Manager, Flipkart · NIT Trichy '19</div></div>
+            <span class="cred-badge">Industry Expert</span>
+          </div>
+          <div class="cred-card">
+            <div class="cred-avatar edu">🎓</div>
+            <div><div class="cred-name">Prof. Arvind Rao</div><div class="cred-role">Dean, Symbiosis Institute · Placement Head</div></div>
+            <span class="cred-badge">Educator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT -->
+      <div class="chat-box">
+        <div class="chat-top">
+          <div class="chat-avatar">🧭</div>
+          <div class="chat-info">
+            <div class="chat-name">SkillBridge Mentor</div>
+            <div class="chat-status">Powered by industry & educator insights · Always online</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="result-card" id="resultCard">
+          <div class="result-title" id="resultTitle"></div>
+          <div class="result-sub" id="resultSub"></div>
+          <div class="result-skills" id="resultSkills"></div>
+          <button class="result-cta">View Full Roadmap →</button>
+        </div>
+        <div class="chat-options" id="chatOptions"></div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" placeholder="Type your answer..." onkeydown="if(event.key==='Enter')sendTyped()"/>
+          <button class="chat-send" onclick="sendTyped()">
+            <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to bridge the gap<br>between <em>college and career?</em></h2>
+  <p>Join thousands of Indian students already building skills that matter.</p>
+  <div class="cta-btns">
+    <button class="btn-primary" style="padding:16px 32px;font-size:16px;">Start for Free</button>
+    <button class="btn-secondary" style="padding:16px 32px;font-size:16px;">Explore Career Paths</button>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Skill<span>Bridge</span></div>
+  <p>© 2026 SkillBridge · Bridging Education & Employment in India</p>
+  <p style="font-size:13px;color:rgba(255,255,255,0.35);">Made with purpose, for Indian students</p>
+</footer>
+
+<script>
+const PATHS = {
+  tech: {
+    title: "Software Development",
+    sub: "Matched based on your science background & interest in tech",
+    skills: ["Python","Data Structures","Git & GitHub","SQL","Problem Solving","System Design Basics","Communication","Portfolio Building"]
+  },
+  product: {
+    title: "Product Management",
+    sub: "Matched based on your analytical interest & business curiosity",
+    skills: ["Product Thinking","Excel & Sheets","User Research","Communication","Agile Basics","Data Analysis","Presentation Skills","Stakeholder Management"]
+  },
+  design: {
+    title: "UI/UX Design",
+    sub: "Matched based on your creative interest & people-first thinking",
+    skills: ["Figma","Design Thinking","User Research","Canva","Prototyping","Visual Hierarchy","Portfolio Building","Presentation Skills"]
+  },
+  finance: {
+    title: "Finance & Banking",
+    sub: "Matched based on your commerce background & analytical mindset",
+    skills: ["Financial Modelling","Excel","Accounting Basics","Tally","Communication","MS Office","Aptitude & Quant","Resume Writing"]
+  },
+  marketing: {
+    title: "Digital Marketing",
+    sub: "Matched based on your interest in creativity & business growth",
+    skills: ["SEO Basics","Social Media Strategy","Canva","Google Analytics","Content Writing","Email Marketing","Personal Branding","Excel"]
+  },
+  data: {
+    title: "Data Analytics",
+    sub: "Matched based on your love for numbers & problem solving",
+    skills: ["Python / R","SQL","Excel","Statistics Basics","Tableau / Power BI","Data Storytelling","Communication","Portfolio Building"]
+  }
+};
+
+const FLOW = [
+  {
+    bot: "Hey! 👋 I'm your SkillBridge mentor. I'm here to help you find the career path that's right for *you* — not just what's trending.\n\nFirst up — are you currently in school or college?",
+    options: ["I'm in Class 11 or 12 🏫", "I'm in college 🎓", "I just finished college 🎉"],
+    key: "stage"
+  },
+  {
+    bot: "Nice! What's your academic background? This helps me understand what you're already comfortable with.",
+    options: ["Science (PCM / PCB) 🔬", "Commerce 📊", "Arts / Humanities 🎨", "Engineering / Tech 💻", "Other / Not sure 🤷"],
+    key: "background"
+  },
+  {
+    bot: "Got it! Now the fun part — what kind of work genuinely excites you? Don't overthink it, just go with your gut 😄",
+    options: ["Building tech products 🛠️", "Understanding people & solving their problems 🤝", "Working with numbers & money 💰", "Creating visuals & content 🎨", "Growing businesses & brands 📣"],
+    key: "interest"
+  },
+  {
+    bot: "Love that! One more — what's your biggest goal right now?",
+    options: ["Get a good campus placement 🏢", "Land an internship 💼", "Start my own thing someday 🚀", "Just figure out what I'm good at 🧭"],
+    key: "goal"
+  }
+];
+
+let step = 0;
+let answers = {};
+let busy = false;
+
+function addMsg(text, type) {
+  const wrap = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  const av = document.createElement('div');
+  av.className = type === 'bot' ? 'msg-avatar' : 'msg-avatar user-av';
+  av.textContent = type === 'bot' ? '🧭' : '👤';
+  const bub = document.createElement('div');
+  bub.className = 'msg-bubble';
+  bub.textContent = text;
+  if(type === 'bot') { div.appendChild(av); div.appendChild(bub); }
+  else { div.appendChild(bub); div.appendChild(av); }
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function showTyping() {
+  const wrap = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg bot'; div.id = 'typing-indicator';
+  const av = document.createElement('div'); av.className = 'msg-avatar'; av.textContent = '🧭';
+  const bub = document.createElement('div'); bub.className = 'msg-bubble typing';
+  bub.innerHTML = '<span></span><span></span><span></span>';
+  div.appendChild(av); div.appendChild(bub);
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if(t) t.remove();
+}
+
+function setOptions(opts) {
+  const el = document.getElementById('chatOptions');
+  el.innerHTML = '';
+  opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn'; b.textContent = o;
+    b.onclick = () => selectOption(o);
+    el.appendChild(b);
+  });
+}
+
+function clearOptions() {
+  document.getElementById('chatOptions').innerHTML = '';
+}
+
+function selectOption(text) {
+  if(busy) return;
+  addMsg(text, 'user');
+  clearOptions();
+  answers[FLOW[step].key] = text;
+  step++;
+  busy = true;
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    busy = false;
+    if(step < FLOW.length) {
+      addMsg(FLOW[step].bot, 'bot');
+      setOptions(FLOW[step].options);
+    } else {
+      showResult();
+    }
+  }, 900);
+}
+
+function sendTyped() {
+  const inp = document.getElementById('chatInput');
+  const val = inp.value.trim();
+  if(!val || busy) return;
+  inp.value = '';
+  addMsg(val, 'user');
+  clearOptions();
+  if(step < FLOW.length) {
+    answers[FLOW[step].key] = val;
+    step++;
+    busy = true;
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      busy = false;
+      if(step < FLOW.length) {
+        addMsg(FLOW[step].bot, 'bot');
+        setOptions(FLOW[step].options);
+      } else {
+        showResult();
+      }
+    }, 900);
+  }
+}
+
+function showResult() {
+  const interest = answers.interest || '';
+  let key = 'tech';
+  if(interest.includes('numbers') || interest.includes('money')) key = 'finance';
+  else if(interest.includes('visuals') || interest.includes('Creating')) key = 'design';
+  else if(interest.includes('businesses') || interest.includes('brands')) key = 'marketing';
+  else if(interest.includes('people') || interest.includes('solving')) key = 'product';
+  else if(answers.background && answers.background.includes('Commerce')) key = 'finance';
+
+  const path = PATHS[key];
+  addMsg("Awesome — I've got everything I need! Let me put together your personalised recommendation... 🔍", 'bot');
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMsg("Based on your background and interests, here's what our industry experts and educators recommend for you 👇", 'bot');
+    const rc = document.getElementById('resultCard');
+    document.getElementById('resultTitle').textContent = path.title;
+    document.getElementById('resultSub').textContent = path.sub;
+    const rs = document.getElementById('resultSkills');
+    rs.innerHTML = '';
+    path.skills.forEach(s => {
+      const sp = document.createElement('span');
+      sp.className = 'rs'; sp.textContent = s;
+      rs.appendChild(sp);
+    });
+    rc.classList.add('show');
+    document.getElementById('chatMessages').scrollTop = 99999;
+    document.getElementById('chatInput').placeholder = 'Ask me anything about this path...';
+  }, 1200);
+}
+
+window.onload = () => {
+  setTimeout(() => {
+    addMsg(FLOW[0].bot, 'bot');
+    setOptions(FLOW[0].options);
+  }, 400);
+};
+</script>
